@@ -73,11 +73,9 @@ def restore_window_direct(hwnd, rect):
 windows_to_size_back = [
 
     # === TradingView layouts ===
-    ([-19, -1088, 1917, -22],      lambda: get_handle_from_name("bradyBunch"),      "bradyBunch"),
-    
-    ([-19, -1088, 1917, -22],      lambda: get_handle_from_name("notes"),      "otes"),
-    
-    ([-1687, -15, 3021, 1048],      lambda: get_handle_from_name("longList"),      "longList"),
+    ([-19    , -1088  , 1917   , -22    ],      lambda: get_handle_from_name("bradyBunch"),      "bradyBunch"),
+    ([-19    , -1088  , 1917   , -22    ],      lambda: get_handle_from_name("notes")     ,      "notes"),
+    ([-1687  , -15    , 3021   , 1048   ],      lambda: get_handle_from_name("longList")  ,      "longList"),
     
 
     # Add more entries here as needed...
