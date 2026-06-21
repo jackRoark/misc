@@ -1,0 +1,23 @@
+@echo off
+adb -s R5CX223FVMY shell pm uninstall -k --user 0 com.google.android.apps.photos
+adb -s R5CX223FVMY shell pm uninstall -k --user 0 com.google.android.apps.youtube.music
+adb -s R5CX223FVMY shell pm uninstall -k --user 0 com.google.android.apps.docs
+adb -s R5CX223FVMY shell pm uninstall -k --user 0 com.google.android.apps.tachyon
+adb -s R5CX223FVMY shell pm uninstall -k --user 0 com.google.android.apps.messaging
+adb -s R5CX223FVMY shell pm uninstall -k --user 0 com.google.android.apps.maps
+adb -s R5CX223FVMY shell pm uninstall -k --user 0 com.google.android.apps.restore
+adb -s R5CX223FVMY shell pm uninstall -k --user 0 com.google.android.apps.turbo
+adb -s R5CX223FVMY shell pm uninstall -k --user 0 com.google.android.apps.aiwallpapers
+adb -s R5CX223FVMY shell pm uninstall -k --user 0 com.google.android.apps.accessibility.voiceaccess
+adb -s R5CX223FVMY shell pm uninstall -k --user 0 com.google.android.apps.carrier.carrierwifi
+adb -s R5CX223FVMY shell pm uninstall -k --user 0 com.google.android.gm
+adb -s R5CX223FVMY shell pm uninstall -k --user 0 com.google.android.youtube
+adb -s R5CX223FVMY shell pm uninstall -k --user 0 com.google.android.projection.gearhead
+adb -s R5CX223FVMY shell pm uninstall -k --user 0 com.google.android.googlequicksearchbox
+adb -s R5CX223FVMY shell pm uninstall -k --user 0 com.google.android.apps.googleassistant
+adb -s R5CX223FVMY shell pm uninstall -k --user 0 com.google.ar.core
+adb -s R5CX223FVMY shell pm uninstall -k --user 0 com.google.android.tts
+adb -s R5CX223FVMY shell pm uninstall -k --user 0 com.google.android.syncadapters.calendar
+adb -s R5CX223FVMY shell pm uninstall -k --user 0 com.facebook.appmanager
+adb -s R5CX223FVMY shell pm uninstall -k --user 0 com.facebook.system
+adb -s R5CX223FVMY shell pm uninstall -k --user 0 com.facebook.services

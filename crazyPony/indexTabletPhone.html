@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>crazypony.com — Welcome to the Stampede</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --black:        #0a0a0a;
+      --off-black:    #111111;
+      --brown-deep:   #3b1f0e;
+      --brown-mid:    #7a4420;
+      --brown-warm:   #b06735;
+      --brown-light:  #d4a97a;
+      --cream:        #f5ede0;
+      --blue-deep:    #0d3045;
+      --blue-mid:     #1a5c82;
+      --blue-light:   #5bb3d0;
+      --blue-pale:    #c8e8f2;
+      --blue-ice:     #e6f5fa;
+      --border:       2px solid #0a0a0a;
+      --radius:       18px;
+      --font-head:    'Bebas Neue', sans-serif;
+      --font-body:    'DM Sans', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--off-black);
+      font-family: var(--font-body);
+      color: var(--black);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      padding: 14px 40px;
+      background: rgba(10,10,10,0.85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(91,179,208,0.2);
+    }
+
+    nav a {
+      font-family: var(--font-head);
+      font-size: 1.05rem;
+      letter-spacing: 0.12em;
+      color: var(--blue-light);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--cream); }
+    nav a.active { color: var(--cream); border-bottom: 2px solid var(--blue-light); }
+
+    /* ─── MAIN GRID ─── */
+    main {
+      padding-top: 70px;
+      display: grid;
+      grid-template-columns: 1fr minmax(260px, 360px) 1fr;
+      grid-template-rows: auto;
+      gap: 28px;
+      padding: 90px 40px 60px;
+      max-width: 1400px;
+      margin: 0 auto;
+      align-items: start;
+    }
+
+    /* column shorthands */
+    .col-left  { grid-column: 1; display: flex; flex-direction: column; gap: 28px; }
+    .col-center { grid-column: 2; display: flex; flex-direction: column; align-items: center; gap: 20px; position: sticky; top: 90px; }
+    .col-right { grid-column: 3; display: flex; flex-direction: column; gap: 28px; }
+
+    /* ─── CARD BASE ─── */
+    .card {
+      border: var(--border);
+      border-radius: var(--radius);
+      padding: 24px 26px;
+      position: relative;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 6px 6px 0 rgba(0,0,0,0.35);
+    }
+
+    .card h2 {
+      font-family: var(--font-head);
+      font-size: 1.55rem;
+      letter-spacing: 0.08em;
+      margin-bottom: 10px;
+      line-height: 1.1;
+    }
+    .card h3 {
+      font-family: var(--font-head);
+      font-size: 1.1rem;
+      letter-spacing: 0.06em;
+      margin-bottom: 8px;
+    }
+    .card p, .card li {
+      font-size: 0.88rem;
+      line-height: 1.65;
+      font-weight: 400;
+    }
+    .card ul {
+      padding-left: 18px;
+    }
+    .card li { margin-bottom: 8px; }
+    .card li strong { font-weight: 600; }
+
+    /* ─── CARD VARIANTS ─── */
+
+    /* 1 · Welcome / Stampede — cream on dark brown */
+    .card-stampede {
+      background: var(--brown-deep);
+      color: var(--cream);
+    }
+    .card-stampede h2 { color: var(--blue-light); }
+    .card-stampede h3 { color: var(--brown-light); }
+
+    /* 2 · What We Do — blue-ice */
+    .card-what {
+      background: var(--blue-ice);
+      color: var(--brown-deep);
+    }
+    .card-what h2 { color: var(--blue-mid); }
+
+    /* 3 · Why The Pony — warm cream/sand */
+    .card-pony {
+      background: var(--cream);
+      color: var(--brown-deep);
+    }
+    .card-pony h2 { color: var(--brown-mid); }
+
+    /* 4 · Manifesto — deep blue */
+    .card-manifesto {
+      background: var(--blue-deep);
+      color: var(--blue-pale);
+    }
+    .card-manifesto h2 { color: var(--blue-light); }
+    .card-manifesto blockquote {
+      font-style: italic;
+      font-size: 0.92rem;
+      line-height: 1.75;
+      border-left: 3px solid var(--blue-light);
+      padding-left: 14px;
+      margin-top: 8px;
+    }
+
+    /* 5 · Careers — brown-light */
+    .card-careers {
+      background: var(--brown-light);
+      color: var(--brown-deep);
+    }
+    .card-careers h2 { color: var(--brown-deep); }
+    .card-careers .btn {
+      display: inline-block;
+      margin-top: 14px;
+      margin-right: 10px;
+      padding: 9px 18px;
+      background: var(--brown-deep);
+      color: var(--blue-light);
+      font-family: var(--font-head);
+      font-size: 0.95rem;
+      letter-spacing: 0.1em;
+      border-radius: 8px;
+      text-decoration: none;
+      border: var(--border);
+      transition: background 0.2s, color 0.2s;
+    }
+    .card-careers .btn:hover {
+      background: var(--blue-mid);
+      color: var(--cream);
+    }
+
+    /* 6 · About tag — pale blue */
+    .card-about {
+      background: var(--blue-pale);
+      color: var(--blue-deep);
+    }
+    .card-about h2 { color: var(--blue-mid); }
+
+    /* ─── CENTER COLUMN ─── */
+    .site-title {
+      font-family: var(--font-head);
+      font-size: 2.6rem;
+      letter-spacing: 0.18em;
+      color: var(--blue-light);
+      text-align: center;
+    }
+
+    .pony-wrap {
+      border: var(--border);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 0 40px rgba(91,179,208,0.25), 0 0 80px rgba(91,179,208,0.08);
+      width: 100%;
+      max-width: 340px;
+    }
+    .pony-wrap img {
+      width: 100%;
+      display: block;
+    }
+
+    .tagline {
+      font-family: var(--font-head);
+      font-size: 1rem;
+      letter-spacing: 0.14em;
+      color: var(--brown-light);
+      text-align: center;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      text-align: center;
+      padding: 28px 20px;
+      font-size: 0.78rem;
+      color: rgba(200,232,242,0.4);
+      letter-spacing: 0.08em;
+      border-top: 1px solid rgba(91,179,208,0.12);
+      margin-top: 20px;
+    }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .col-left  .card { animation: fadeUp 0.55s ease both; }
+    .col-right .card { animation: fadeUp 0.55s ease both; }
+    .col-left  .card:nth-child(1) { animation-delay: 0.05s; }
+    .col-left  .card:nth-child(2) { animation-delay: 0.15s; }
+    .col-left  .card:nth-child(3) { animation-delay: 0.25s; }
+    .col-right .card:nth-child(1) { animation-delay: 0.10s; }
+    .col-right .card:nth-child(2) { animation-delay: 0.20s; }
+    .col-right .card:nth-child(3) { animation-delay: 0.30s; }
+    .col-center > * { animation: fadeUp 0.6s ease both; }
+    .col-center > *:nth-child(1) { animation-delay: 0.0s; }
+    .col-center > *:nth-child(2) { animation-delay: 0.08s; }
+    .col-center > *:nth-child(3) { animation-delay: 0.16s; }
+
+    /* ─── RESPONSIVE: tablet & mobile ─── */
+    @media (max-width: 960px) {
+
+      /* Nav: smaller, wrapping */
+      nav {
+        gap: 14px;
+        padding: 10px 16px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      nav a { font-size: 0.82rem; }
+
+      /* Collapse grid to single column */
+      main {
+        grid-template-columns: 1fr;
+        padding: 80px 16px 40px;
+        gap: 20px;
+      }
+      .col-left, .col-center, .col-right { grid-column: 1; }
+
+      /* Hide the center column entirely — pony moves to fixed overlay */
+      .col-center { display: none; }
+
+      /* ── Sticky pony: fixed upper-right corner ── */
+      .pony-fixed {
+        display: block;          /* shown only on mobile/tablet */
+        position: fixed;
+        top: 54px;               /* just below the nav bar */
+        right: 12px;
+        width: 110px;
+        z-index: 90;
+        border: 2px solid #0a0a0a;
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow: 0 0 18px rgba(91,179,208,0.35), 0 4px 12px rgba(0,0,0,0.5);
+        transition: opacity 0.3s;
+      }
+      .pony-fixed img {
+        width: 100%;
+        display: block;
+      }
+
+      /* Card text slightly smaller on mobile */
+      .card { padding: 18px 18px; }
+      .card h2 { font-size: 1.35rem; }
+      .card p, .card li { font-size: 0.84rem; }
+    }
+
+    @media (max-width: 480px) {
+      .pony-fixed {
+        width: 82px;
+        top: 50px;
+        right: 8px;
+      }
+    }
+
+    /* On desktop, make sure the fixed pony is hidden */
+    @media (min-width: 961px) {
+      .pony-fixed { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="#">[ HOME ]</a>
+    <a href="#">[ THE ALGOS ]</a>
+    <a href="#" class="active">[ ABOUT US ]</a>
+    <a href="#">[ JOIN THE STAMPEDE ]</a>
+  </nav>
+
+  <!-- Fixed pony: only visible on tablet/mobile (hidden on desktop via CSS) -->
+  <div class="pony-fixed">
+    <img src="brownLightBlue.png" alt="Crazy Pony" />
+  </div>
+
+  <main>
+
+    <!-- ── LEFT COLUMN ── -->
+    <div class="col-left">
+
+      <!-- Card 1: Welcome / Stampede -->
+      <div class="card card-stampede">
+        <h2>WELCOME TO THE STAMPEDE.</h2>
+        <h3>We don't follow the herd. We trample it.</h3>
+        <p>
+          Look around the proprietary trading world. A sea of grey suits, nervous risk managers,
+          and legacy firms choking on red tape. They wait for regulatory blessings, hyperventilate over
+          compliance checklists, and trade the same five boring assets on repeat.
+          <br/><br/>
+          <strong style="color:var(--blue-light)">That sounds like a slow death. We chose a different path.</strong>
+          <br/><br/>
+          Born in the untamed, off-shore digital wilderness, <strong>crazypony.com</strong> was founded on one
+          undeniable truth: <em>The fastest, wildest markets require the craziest minds.</em>
+        </p>
+      </div>
+
+      <!-- Card 2: Manifesto -->
+      <div class="card card-manifesto">
+        <h2>OUR MANIFESTO</h2>
+        <blockquote>
+          "In a market driven by fear and greed, the chaotic neutral always wins.
+          We don't ask for permission. We don't ask for forgiveness. We just execute."
+        </blockquote>
+      </div>
+
+      <!-- Card 3: About Tag -->
+      <div class="card card-about">
+        <h2>OPERATING OUTSIDE THE BOX</h2>
+        <p>
+          We looked at the traditional, regulator-ridden financial complex and said,
+          <em>"Go to hell."</em> We packed our servers, unchecked the boxes, and built
+          an apex predator of the global order books.
+          <br/><br/>
+          <strong>Unregulated. Unmatched. Unstoppable.</strong>
+        </p>
+      </div>
+
+    </div>
+
+    <!-- ── CENTER COLUMN ── -->
+    <div class="col-center">
+      <div class="site-title">[ CRAZYPONY.COM ]</div>
+      <div class="pony-wrap">
+        <img src="brownLightBlue.png" alt="Crazy Pony mascot — wide-eyed, grinning, unstoppable" />
+      </div>
+      <div class="tagline">24 / 7 / 365 · IN THE DARK CORNERS OF THE MARKET</div>
+    </div>
+
+    <!-- ── RIGHT COLUMN ── -->
+    <div class="col-right">
+
+      <!-- Card 4: What We Do -->
+      <div class="card card-what">
+        <h2>WHAT WE DO</h2>
+        <h3>Think math, but on adrenaline.</h3>
+        <p>We don't buy and hold. We don't guess. We unleash raw computational chaos onto the blockchain.</p>
+        <ul style="margin-top:12px;">
+          <li>
+            <strong>Hundreds of Altcoins</strong> — If it has liquidity, we trade it.
+            If it doesn't, we <em>make</em> it. From mega-caps to volatile micro-caps
+            you've never heard of, our servers are locked in.
+          </li>
+          <li>
+            <strong>Thousands of Trades a Day</strong> — Our infrastructure operates at a frequency
+            that makes traditional market-making look like dial-up internet.
+          </li>
+          <li>
+            <strong>Crazy Algos</strong> — Built by a rogue gallery of mathematical geniuses, code wizards,
+            and data renegades. They don't sleep, don't feel fear, and thrive in market panics.
+          </li>
+        </ul>
+      </div>
+
+      <!-- Card 5: Why The Pony -->
+      <div class="card card-pony">
+        <h2>WHY THE PONY?</h2>
+        <p>
+          See that wide-eyed, unblinking stare? That's a machine processing ten thousand data points
+          per millisecond. See that slight sneer? That's what we think of legacy financial restrictions.
+          <br/><br/>
+          Like our pony, we are wired differently. We operate 24/7/365 in the dark, high-speed corners
+          of global crypto markets. While the rest of the world sleeps or waits for a committee meeting,
+          <strong>the Crazy Pony is running.</strong>
+        </p>
+      </div>
+
+      <!-- Card 6: Careers -->
+      <div class="card card-careers">
+        <h2>ARE YOU CRAZY ENOUGH?</h2>
+        <p>
+          We are always looking for rogue quantitative developers, hyper-focused data scientists,
+          and infrastructure engineers who can handle high-velocity chaos.
+          <br/><br/>
+          If you're tired of building boring tech for boring institutions —
+          <strong>it's time to saddle up.</strong>
+        </p>
+        <a href="#" class="btn">[ EXPLORE CAREERS ]</a>
+        <a href="#" class="btn">[ API DOCUMENTATION ]</a>
+      </div>
+
+    </div>
+  </main>
+
+  <footer>
+    © 2026 crazypony.com &nbsp;·&nbsp; Operating outside the box &nbsp;·&nbsp; Unregulated. Unmatched. Unstoppable.
+  </footer>
+
+</body>
+</html>

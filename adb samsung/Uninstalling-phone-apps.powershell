@@ -1,0 +1,1 @@
+adb -s R5CX223FVMY shell pm list packages --user 0 | ForEach-Object { $_ -replace 'package:','' } | Sort-Object -Unique | Set-Content vmy_packages.txt
