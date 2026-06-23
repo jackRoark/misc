@@ -1,7 +1,7 @@
 # ==============================================================================
 # windowsRestoreV2.py
 # Dynamically restores windows to saved positions using window titles instead of 
-# fragile handles.
+# fragile, temporary handles.
 # https://grok.com/c/e6f6a7a7-627c-44bd-b915-4485155b1544?rid=1369df3b-6a2c-4827-96a7-3ee7ba2a0024
 # ==============================================================================
 
@@ -43,7 +43,7 @@ def get_handle_from_name(target_title, partial_match=True, visible_only=True):
     win32gui.EnumWindows(enum_handler, ctx)
     
     if ctx['handle']:
-        print(f"✓ Found handle {ctx['handle']} for: {ctx['title']}")
+        # print(f"✓ Found handle {ctx['handle']} for: {ctx['title']}")
         return ctx['handle']
     else:
         print(f"⚠️  Window not found: '{target_title}'")
@@ -72,13 +72,35 @@ def restore_window_direct(hwnd, rect):
 # ==============================================================================
 windows_to_size_back = [
 
-    # === TradingView layouts ===
-    ([-19    , -1088  , 1917   , -22    ],      lambda: get_handle_from_name("bradyBunch"),      "bradyBunch"),
-    ([-19    , -1088  , 1917   , -22    ],      lambda: get_handle_from_name("notes")     ,      "notes"),
-    ([-1687  , -15    , 3021   , 1048   ],      lambda: get_handle_from_name("longList")  ,      "longList"),
-    
-
-    # Add more entries here as needed...
+    # tv chart layouts (search: '% / ')
+    ([-19    , -1088  , 1917   , -22    ],  lambda: get_handle_from_name("bradyBunch"),     "CYSUSDT.P ▲ 0.2512 +13.26% / bradyBunch")     ,
+    ([-19    , -1088  , 1917   , -22    ],  lambda: get_handle_from_name("notes")     ,     "PIPPINUSDT.P ▲ 0.04629 +11.33% / notes")      ,
+    ([-1687  , -15    , 3021   , 1048   ],  lambda: get_handle_from_name("longList")  ,     "PIPPINUSDT.P ▲ 0.04629 +11.33% / longList")  ,
+    # pine
+    ([-1680, 20, -840, 1040]     ,lambda: get_handle_from_name("closedOrders")              ,"closedOrders — Pine Script® Editor"),
+    ([-840, 20, 0, 1040]         ,lambda: get_handle_from_name("closedPNL_I_compact — Pine Script"),"closedPNL_I_compact — Pine Script® Editor"),              
+    ([-840, 20, 0, 1040]         ,lambda: get_handle_from_name("str_psar_st_adx_volBar_200"),"str_psar_st_adx_volBar_200 — Pine Script® Editor"),
+    ([    0,     0, 1920, 1161]  ,lambda: get_handle_from_name("_Supertrend")               ,"_Supertrend — Pine Script® Editor"),               
+    ([1920, -1, 2880, 1049]      ,lambda: get_handle_from_name("testStFlip_stDir")          ,"testStFlip_stDir — Pine Script® Editor"),          
+    ([2880, -1, 3840, 1049]      ,lambda: get_handle_from_name("testStFlip")                ,"testStFlip — Pine Script® Editor"),                
+    # code (left)
+    ([-1688,    12,    8, 1048]  ,lambda: get_handle_from_name("phoenixRisen_dash_ordersCreate")       ,"... (Workspace) - Visual Studio Code") ,       
+    ([-1688,    12,    8, 1048]  ,lambda: get_handle_from_name("phoenixRisen_webSocket-sharedMemory")  ,"... (Workspace) - Visual Studio Code") ,       
+    # code (center)
+    # ([    0,     0, 1920, 1161]  ,lambda: get_handle_from_name("gcf_folder_compare")                    ,"... (Workspace) - Visual Studio Code") ,       
+    ([    0,     0, 1920, 1161]  ,lambda: get_handle_from_name("phoenixRisen_2g")                       ,"... (Workspace) - Visual Studio Code") ,       
+    # code (right)
+    ([    0,     0, 1920, 1161]  ,lambda: get_handle_from_name("phoenixRisen_fns")                       ,"... (Workspace) - Visual Studio Code") ,       
+    # brave
+    ([-1073,    20,    7, 1047]  ,lambda: get_handle_from_name("Voice - ")                      ,"Voice - (99+) Messages - Brave"),
+    ([ 1913,    -2, 3261, 1057]  ,lambda: get_handle_from_name(" • ")                           ,"spotify has dot in place of dash: track • artist ") ,       
+    ([ 1913,    -2, 3261, 1057]  ,lambda: get_handle_from_name(" • ")                           ,"spotify has dot in place of dash: track • artist ") ,       
+    ([ 1913,    -2, 2980, 1057]  ,lambda: get_handle_from_name("Grok - Brave")                  ,"any grok page - Brave [ai-1]") ,       
+    ([ 2932,    -2, 3847, 1057]  ,lambda: get_handle_from_name("Claude - Brave")                ,"any claude page - Brave [ai-2]") ,       
+    # onenote
+    ([ 2946,    -1, 3821, 1049]  ,lambda: get_handle_from_name("ai current topics - OneNote")    , "onenote"),
+    ([ 1939,   498, 3774, 1033]  ,lambda: get_handle_from_name("alert or insomnia - OneNote")    , "onenote"),
+    ([ 1920,    -1, 3422, 1049]  ,lambda: get_handle_from_name("specialize in SHORTS - OneNote") , "onenote"),
 ]
 
 # ==============================================================================
@@ -98,14 +120,14 @@ for rect, handle_getter, title in windows_to_size_back:
         if hwnd is None:
             skipped += 1
             results.append({"title": title, "success": False, "reason": "Handle not found"})
-            print(f"⏭️  Skipped (not found): {title}")
+            # print(f"⏭️  Skipped (not found): {title}")
             continue
         
         success = restore_window_direct(hwnd, rect)
         if success:
             restored += 1
             results.append({"title": title, "success": True, "reason": None})
-            print(f"✅ Restored: {title}")
+            # print(f"✅ Restored: {title}")
         else:
             failed += 1
             results.append({"title": title, "success": False, "reason": "Restore failed"})
