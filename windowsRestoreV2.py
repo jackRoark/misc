@@ -77,30 +77,40 @@ windows_to_size_back = [
     ([-19    , -1088  , 1917   , -22    ],  lambda: get_handle_from_name("notes")     ,     "PIPPINUSDT.P ▲ 0.04629 +11.33% / notes")      ,
     ([-1687  , -15    , 3021   , 1048   ],  lambda: get_handle_from_name("longList")  ,     "PIPPINUSDT.P ▲ 0.04629 +11.33% / longList")  ,
     # pine
-    ([-1680, 20, -840, 1040]     ,lambda: get_handle_from_name("closedOrders")              ,"closedOrders — Pine Script® Editor"),
-    ([-840, 20, 0, 1040]         ,lambda: get_handle_from_name("closedPNL_I_compact — Pine Script"),"closedPNL_I_compact — Pine Script® Editor"),              
-    ([-840, 20, 0, 1040]         ,lambda: get_handle_from_name("str_psar_st_adx_volBar_200"),"str_psar_st_adx_volBar_200 — Pine Script® Editor"),
-    ([    0,     0, 1920, 1161]  ,lambda: get_handle_from_name("_Supertrend")               ,"_Supertrend — Pine Script® Editor"),               
-    ([1920, -1, 2880, 1049]      ,lambda: get_handle_from_name("testStFlip_stDir")          ,"testStFlip_stDir — Pine Script® Editor"),          
-    ([2880, -1, 3840, 1049]      ,lambda: get_handle_from_name("testStFlip")                ,"testStFlip — Pine Script® Editor"),                
+    ([-1680  , 20, -840, 1040]     ,lambda: get_handle_from_name("closedOrders")              ,"closedOrders — Pine Script® Editor"),
+    ([-840   , 20, 0, 1040]        ,lambda: get_handle_from_name("closedPNL_I_compact — Pine Script"),"closedPNL_I_compact — Pine Script® Editor"),              
+    ([-840   , 20, 0, 1040]        ,lambda: get_handle_from_name("str_psar_st_adx_volBar_200"),"str_psar_st_adx_volBar_200 — Pine Script® Editor"),
+    ([    0  ,     0, 1920 , 1161] ,lambda: get_handle_from_name("_Supertrend")               ,"_Supertrend — Pine Script® Editor"),               
+    ([1920   , -1, 2880, 1049]     ,lambda: get_handle_from_name("testStFlip_stDir")          ,"testStFlip_stDir — Pine Script® Editor"),          
+    ([2880, -1, 3840, 1049]        ,lambda: get_handle_from_name("testStFlip")                ,"testStFlip — Pine Script® Editor"),                
+    ([0, 0, 839, 1161]             ,lambda: get_handle_from_name("_Supertrend ")                ,"_Supertrend — Pine Script® Editor"),                
+    ([839, 0, 1920, 1161]          ,lambda: get_handle_from_name("_Supertrend_alert")                ,"_Supertrend_alert — Pine Script® Editor"),                
     # code (left)
-    ([-1688,    12,    8, 1048]  ,lambda: get_handle_from_name("phoenixRisen_dash_ordersCreate")       ,"... (Workspace) - Visual Studio Code") ,       
-    ([-1688,    12,    8, 1048]  ,lambda: get_handle_from_name("phoenixRisen_webSocket-sharedMemory")  ,"... (Workspace) - Visual Studio Code") ,       
+    ([-1688,    12,    8, 1048]    ,lambda: get_handle_from_name("phoenixRisen_dash_ordersCreate")       ,"... (Workspace) - Visual Studio Code") ,       
+    ([-1688,    12,    8, 1048]    ,lambda: get_handle_from_name("phoenixRisen_webSocket-sharedMemory")  ,"... (Workspace) - Visual Studio Code") ,       
     # code (center)
-    # ([    0,     0, 1920, 1161]  ,lambda: get_handle_from_name("gcf_folder_compare")                    ,"... (Workspace) - Visual Studio Code") ,       
-    ([    0,     0, 1920, 1161]  ,lambda: get_handle_from_name("phoenixRisen_2g")                       ,"... (Workspace) - Visual Studio Code") ,       
+    ([    0,     0, 1920, 1161]  ,lambda: get_handle_from_name("gcf_folder_compare")                    ,"... (Workspace) - Visual Studio Code") ,       
+    ([    0,     0, 1920, 1161]    ,lambda: get_handle_from_name("phoenixRisen_2g")                       ,"... (Workspace) - Visual Studio Code") ,       
     # code (right)
-    ([    0,     0, 1920, 1161]  ,lambda: get_handle_from_name("phoenixRisen_fns")                       ,"... (Workspace) - Visual Studio Code") ,       
+    ([    0,     0, 1920, 1161]    ,lambda: get_handle_from_name("phoenixRisen_fns")                       ,"... (Workspace) - Visual Studio Code") ,       
     # brave
-    ([-1073,    20,    7, 1047]  ,lambda: get_handle_from_name("Voice - ")                      ,"Voice - (99+) Messages - Brave"),
-    ([ 1913,    -2, 3261, 1057]  ,lambda: get_handle_from_name(" • ")                           ,"spotify has dot in place of dash: track • artist ") ,       
-    ([ 1913,    -2, 3261, 1057]  ,lambda: get_handle_from_name(" • ")                           ,"spotify has dot in place of dash: track • artist ") ,       
-    ([ 1913,    -2, 2980, 1057]  ,lambda: get_handle_from_name("Grok - Brave")                  ,"any grok page - Brave [ai-1]") ,       
-    ([ 2932,    -2, 3847, 1057]  ,lambda: get_handle_from_name("Claude - Brave")                ,"any claude page - Brave [ai-2]") ,       
+    ([-1073,    20,    7, 1047]    ,lambda: get_handle_from_name("Voice - ")                      ,"Voice - (99+) Messages - Brave"),
+    ([ 1913,    -2, 3261, 1057]    ,lambda: get_handle_from_name(" • ")                           ,"spotify has dot in place of dash: track • artist ") ,       
+    ([ 1913,    -2, 3261, 1057]    ,lambda: get_handle_from_name(" | Spotify")                           ,"spotify has dot in place of dash: track • artist ") ,       
+    ([ 1913,    -2, 2980, 1057]    ,lambda: get_handle_from_name("Grok - Brave")                  ,"any grok page - Brave [ai-1]") ,       
+    ([ 2932,    -2, 3847, 1057]    ,lambda: get_handle_from_name("Claude - Brave")                ,"any claude page - Brave [ai-2]") ,       
     # onenote
-    ([ 2946,    -1, 3821, 1049]  ,lambda: get_handle_from_name("ai current topics - OneNote")    , "onenote"),
-    ([ 1939,   498, 3774, 1033]  ,lambda: get_handle_from_name("alert or insomnia - OneNote")    , "onenote"),
-    ([ 1920,    -1, 3422, 1049]  ,lambda: get_handle_from_name("specialize in SHORTS - OneNote") , "onenote"),
+    ([ 2946,    -1, 3821, 1049]    ,lambda: get_handle_from_name("ai current topics - OneNote")    , "onenote"),
+    ([ 1939,   498, 3774, 1033]    ,lambda: get_handle_from_name("alert or insomnia - OneNote")    , "onenote"),
+    ([ 1920,    -1, 3422, 1049]    ,lambda: get_handle_from_name("specialize in SHORTS - OneNote") , "onenote"),
+    # clipmate
+    ([1401, 0, 1924, 1172]         ,lambda: get_handle_from_name("ClipMate Explorer"),              "ClipMate"),    
+    # file explorer
+    ([-961, 20, 7, 1047]           ,lambda: get_handle_from_name("hyperliquid"),        "phoenixRisen"),   
+    # chrome
+    ([-1687, 20, -608, 1047]       ,lambda: get_handle_from_name("Nirvana"),        "Nirvana"),   
+    ([-1687, 20, -608, 1047]       ,lambda: get_handle_from_name("SomaFM"),        "SomaFM"),   
+     
 ]
 
 # ==============================================================================
