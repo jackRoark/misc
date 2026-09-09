@@ -1,5 +1,14 @@
 import google.auth
 from googleapiclient.discovery import build
+import pyodbc
+from datetime import datetime
+INVENTORY_CONNECTION_STRING = (
+    "DRIVER={ODBC Driver 17 for SQL Server};"
+    "SERVER=sn--atlantis-tillie.database.windows.net,1433;"
+    "DATABASE=bhs_inventory1;"
+    "UID=tillie;"  
+    "PWD=Matilda61615!;"  
+)
 
 def main():
     # 1. Authenticate using the credentials configured via gcloud
@@ -14,9 +23,14 @@ def main():
     drive_service = build('drive', 'v3', credentials=credentials)
     sheets_service = build('sheets', 'v4', credentials=credentials)
 
-    # 2. Search for Google Sheets matching the query '260' in their title
-    print("Searching for Sheets with '260' in the title...")
-    query = "mimeType='application/vnd.google-apps.spreadsheet' and name contains '260' and trashed = false"
+    # Connect to SQL Server
+    print("Connecting to SQL Server...")
+    conn = pyodbc.connect(INVENTORY_CONNECTION_STRING)
+    cursor = conn.cursor()
+
+    # 2. Search for Google Sheets matching the query '260128' in their title
+    print("Searching for Sheets with '260128' in the title...")
+    query = "mimeType='application/vnd.google-apps.spreadsheet' and name contains '260128' and trashed = false"
     
     results = drive_service.files().list(
         q=query, 
@@ -27,6 +41,8 @@ def main():
 
     if not files:
         print("No matching Google Sheets found.")
+        cursor.close()
+        conn.close()
         return
 
     print(f"Found {len(files)} matching Sheet(s).\n")
@@ -37,7 +53,7 @@ def main():
         spreadsheet_name = file['name']
         print(f"==========================================")
         print(f"Processing Sheet: '{spreadsheet_name}' (ID: {spreadsheet_id})")
-        print(f"==========================================")
+        print(f"=========================================="*2)
 
         try:
             # Fetch the data from the first sheet (e.g., cell A1 to Z2000)
@@ -60,11 +76,14 @@ def main():
             
             sku_idx = None
             upc_idx = None
+            mfg_idx = None
             
             if 'sku' in headers:
                 sku_idx = headers.index('sku')
             if 'upc' in headers:
                 upc_idx = headers.index('upc')
+            if 'mfg' in headers:
+                mfg_idx = headers.index('mfg')
 
             if sku_idx is None and upc_idx is None:
                 print("  [Warning] Could not find 'sku' or 'upc' column headers on this sheet.")
@@ -74,23 +93,51 @@ def main():
             found_cols = []
             if sku_idx is not None: found_cols.append("SKU")
             if upc_idx is not None: found_cols.append("UPC")
+            if mfg_idx is not None: found_cols.append("MFG")
             print(f"  Found columns: {', '.join(found_cols)}")
             print(f"  {'-' * 40}")
-            print(f"  {'Row':<5} | {'SKU':<20} | {'UPC':<20}")
+            print(f"  {'Row':<5} | {'SKU':<20} | {'UPC':<20} | {'mfg':<20} | {'foundIn':<20}")
             print(f"  {'-' * 40}")
 
             # 4. Export / Print row data
             for i, row in enumerate(rows[1:], start=2):
                 sku_val = row[sku_idx] if (sku_idx is not None and len(row) > sku_idx) else "N/A"
                 upc_val = row[upc_idx] if (upc_idx is not None and len(row) > upc_idx) else "N/A"
+                mfg_val = row[mfg_idx] if (mfg_idx is not None and len(row) > mfg_idx) else "N/A"
                 
                 # Only print if there is data in either column
-                if sku_val != "N/A" or upc_val != "N/A":
-                    print(f"  {i:<5} | {sku_val:<20} | {upc_val:<20}")
+                if sku_val != "N/A" and upc_val != "N/A" and upc_val != "000000000000":
+                    print(f"  {i:<5} | {sku_val:<20} | {upc_val:<20} | {mfg_val:<20} | {spreadsheet_name:<20}")
+
+                    # UPSERT into tb_GTINmfg
+                    # Match on vc_sku, vc_GTIN, vc_mfg.
+                    # If matched: update only dt_updated and vc_source.
+                    # If not matched: insert all columns.
+                    merge_sql = """
+                    MERGE INTO [dbo].[tb_GTINmfg] AS target
+                    USING (SELECT ? AS vc_sku, ? AS vc_GTIN, ? AS vc_mfg) AS source
+                    ON target.vc_sku = source.vc_sku
+                       AND target.vc_GTIN = source.vc_GTIN
+                       AND target.vc_mfg = source.vc_mfg
+                    WHEN MATCHED THEN
+                        UPDATE SET
+                            dt_updated = GETDATE(),
+                            vc_source = ?
+                    WHEN NOT MATCHED THEN
+                        INSERT (vc_sku, vc_GTIN, vc_mfg, dt_updated, vc_source)
+                        VALUES (source.vc_sku, source.vc_GTIN, source.vc_mfg, GETDATE(), ?);
+                    """
+                    cursor.execute(merge_sql, (sku_val, upc_val, mfg_val, spreadsheet_name, spreadsheet_name))
+                    conn.commit()
+
             print()
 
         except Exception as e:
             print(f"  [Error] Failed to process sheet: {e}\n")
+
+    cursor.close()
+    conn.close()
+    print("Database connection closed.")
 
 if __name__ == '__main__':
     main()
