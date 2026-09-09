@@ -119,6 +119,8 @@ windows_to_size_back = [
     ([ 1939,   498, 3774, 1033]    ,lambda: get_handle_from_name("alert or insomnia - OneNote")    , "onenote"),
     ([ 1920,    -1, 3422, 1049]    ,lambda: get_handle_from_name("specialize in SHORTS - OneNote") , "onenote"),
     ([ 1920,    -1, 3422, 1049]    ,lambda: get_handle_from_name("20 - OneNote") , "onenote"),
+    ([ 1920,    -1, 3422, 1049]    ,lambda: get_handle_from_name("26-27 notes - OneNote") , "onenote"),
+    
     ([ 1920,    -1, 3422, 1049]    ,lambda: get_handle_from_name("ohlcv postgres timescale async") , "onenote"),
     ([ 2533,    -1, 3840, 1049]    ,lambda: get_handle_from_name("bt master - OneNote") , "onenote"),
     # clipmate
