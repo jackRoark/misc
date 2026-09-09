@@ -1,0 +1,13 @@
+{
+  "type": "service_account",
+  "project_id": "pn-bybitgermany",
+  "private_key_id": "f84a8b78ac46ac899026a46042eb77359298892c",
+  "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvAIBADANBgkqhkiG9w0BAQEFAASCBKYwggSiAgEAAoIBAQCw4ciCBDgvPjh5\nkab5qgK9Wt+KaSaW/U95U+GhCuYRpBZhzKVfW3PieiMqhO1/vPruNGjaiYDg4yqB\nvViqUTr/oz12c9b48lqrJ+eHR+Xvqp0/4nAsBeSIgruEIXW6AyzKgf0FnBlwT+ov\nFKkaDz0bKzpIqfNKzeFCgrzAfbr/dpcl7ZdJ7q8cOHj1CBmNZXwR+Cl2SDOWt3mN\nppLfSpi42yC9Kjs799V5FsmZqmOwOYISgFPvlKhWHkpdZN4DTlZILfbcV4TjaEdu\n+7m5C8yHKMxs4bY4xkaL4OhH9dTnL2RCewJ00oj8krVp0rgN/GtU/PQpVB6td3mE\noYyyJpUzAgMBAAECggEAG9jVUKV0vvikZXyTysHZlTwQQ2HTNyQsIJAfI9PBGCKQ\nJNeAwDwinhOCeSLc99D7Dwi7P+SJS15thmgWjxcjcF71FzKc3oExMGROOWhiqn0J\ngqbrPVMJgUsBAIf6rnfqKPuWp7fFSCmcrHWBOzQOTQ+yKQHF5rn2Q8VXYqqoslJo\nmXFUm/pa+dFdnhX+Mb55am6wfR2314AQ5gXevlcEOQrkwJlELkjFM8nqmJstpkSg\nw8OACeCxJeugDrMkugFqBQllq8tDMk1PoUXjsJL4k1QaxvE6yHEbiXzCyJgtyptZ\nru90yZsfFbl48sMjP3Mh/BgJeHk1Np7W+v7/HGVGQQKBgQDXU7fuYbwIUZ2YvL5Q\nP0BblF6BEnkM8y26Bl0VYmfdpx/wSa+13eCepRBKOfWqxFyMpAb7TCczlbpMutQi\nNvlk+l+pSNT+P5HTImB/hhhsuPGRAPgIzWgDpQRKq949Nct5JCQY2017zRnG1rr3\nnPtj+GUUUfSxqrFiMQ7zQ5NXYQKBgQDSSwdAjJXTUwdEkov19N0it71uGn5QqiPr\nOmaoe0Mm6p3bx+3koZi4QfBSoip00YGPONMFYqisRf/iSMqPMOx1nTfX2yBttOdn\nBufFz9X+S8Nf99nro5gwbVN9l/uLrln6bbegpsNi7jyQjGyuq3v6H4Op3wfyeDTv\ndTwNl1K5EwKBgDsIMaHB25nwPiN0gzxeytcQiwQZu2QIex3Hxtco/k6vFbt7iBd0\n97KmkBu5Xhdt8+1+vodAbnLe9o84nRWwOpkrZvRzCimV5fWbNBdh/Oo5nchiGp3X\nKk/teoq6KZhgWiMg/GBwJwLszMdNcT6XI/hZTeTPPyVCJZVE29NnUEqhAoGAbqrP\nWTfizQBfzcV1ZG2FRnT9eoj0uoyfNHZaegXMNBm6E2RmnDAyh50j1MjEoQ90KCQW\nYTonW+nGnJYEC1EKz2Z6cd0+dp2CPaTTqjUS/61tVv6/LxO7zphqHKkz1rFdZr4A\nqcm4/0IymztbIpzaNKoLBwV5UC/UY8QFY32kKgMCgYBqOIcIuQrZRQEtRbYg33mJ\nM6tTvVPMMcO6LuTnr7n0LN7RcW/8Q6LAO91rMpFPjTdRjATxi0ZSgCk/hc0H1/9A\nOkjwnE0onSdlPsn04u9QQFPksBbN6avUMjGx428/j85u9ZYeN9DWPW8/GBu4TuNY\n/RUtMeJdn9V+hSVfKPW2Tw==\n-----END PRIVATE KEY-----\n",
+  "client_email": "sa-bybitgermany@pn-bybitgermany.iam.gserviceaccount.com",
+  "client_id": "100363392495166939585",
+  "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+  "token_uri": "https://oauth2.googleapis.com/token",
+  "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+  "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/sa-bybitgermany%40pn-bybitgermany.iam.gserviceaccount.com",
+  "universe_domain": "googleapis.com"
+}

@@ -45,8 +45,8 @@ def calculate_price_per_case(cost_per_case, margin_case):
 
 # -------------------------
 # Example usage:
-cost_per_case = 14.28
-units_per_case = 12
+cost_per_case = 76.13
+units_per_case = 4
 margin_each = 0.80# 0.65
 margin_case = 0.65# 0.50
 
@@ -66,3 +66,4 @@ print("Price per case:", price_case)
 
 # 56097 0.41/26.70 rounded → 0.49/24.99
 # 2062263 9.40/29.28 rounded → 9.49/27.99
+print(6.99*25)
