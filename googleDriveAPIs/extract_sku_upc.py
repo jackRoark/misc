@@ -1,7 +1,16 @@
-import google.auth
-from googleapiclient.discovery import build
+import os
 import pyodbc
 from datetime import datetime
+
+# Auth libraries (handles credentials)
+from google.auth.transport.requests import Request
+from google.oauth2.credentials import Credentials
+from google_auth_oauthlib.flow import InstalledAppFlow
+
+# API client builder (KEEP THIS - interacts with Drive and Sheets APIs)
+from googleapiclient.discovery import build
+
+
 INVENTORY_CONNECTION_STRING = (
     "DRIVER={ODBC Driver 17 for SQL Server};"
     "SERVER=sn--atlantis-tillie.database.windows.net,1433;"
@@ -10,16 +19,30 @@ INVENTORY_CONNECTION_STRING = (
     "PWD=Matilda61615!;"  
 )
 
+SCOPES = [
+    'https://www.googleapis.com/auth/drive.readonly',
+    'https://www.googleapis.com/auth/spreadsheets.readonly'
+]
+
+def get_credentials():
+    creds = None
+    if os.path.exists('token.json'):
+        creds = Credentials.from_authorized_user_file('token.json', SCOPES)
+    if not creds or not creds.valid:
+        if creds and creds.expired and creds.refresh_token:
+            creds.refresh(Request())
+        else:
+            flow = InstalledAppFlow.from_client_secrets_file(
+                'client_secret.json', SCOPES
+            )
+            creds = flow.run_local_server(port=0)
+        with open('token.json', 'w') as token:
+            token.write(creds.to_json())
+    return creds
+
 def main():
-    # 1. Authenticate using the credentials configured via gcloud
     print("Authenticating...")
-    credentials, project_id = google.auth.default(
-        scopes=[
-            'https://www.googleapis.com/auth/drive.readonly',
-            'https://www.googleapis.com/auth/spreadsheets.readonly'
-        ]
-    )
-    
+    credentials = get_credentials()
     drive_service = build('drive', 'v3', credentials=credentials)
     sheets_service = build('sheets', 'v4', credentials=credentials)
 
@@ -30,7 +53,10 @@ def main():
 
     # 2. Search for Google Sheets matching the query '260128' in their title
     print("Searching for Sheets with '260128' in the title...")
-    query = "mimeType='application/vnd.google-apps.spreadsheet' and name contains '260128' and trashed = false"
+    query = ("mimeType='application/vnd.google-apps.spreadsheet' and "
+                "name contains '2511' and "
+                "name contains '_MD' and " 
+                "trashed = false")
     
     results = drive_service.files().list(
         q=query, 
