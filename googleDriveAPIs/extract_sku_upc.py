@@ -1,3 +1,4 @@
+# onenote:google drive api
 import os
 import pyodbc
 from datetime import datetime
@@ -52,11 +53,12 @@ def main():
     cursor = conn.cursor()
 
     # 2. Search for Google Sheets matching the query '260128' in their title
-    print("Searching for Sheets with '260128' in the title...")
-    query = ("mimeType='application/vnd.google-apps.spreadsheet' and "
-                "name contains '2511' and "
-                "name contains '_MD' and " 
-                "trashed = false")
+    print("Searching for Sheets with '[19|18]*_MD' in the title...")       #|||||||||||||||||||||||||||||||||       
+    query = ("mimeType='application/vnd.google-apps.spreadsheet' and "  #|||||||||||||||||||||||||||||||||         
+                "(name contains '19' OR name contains '18') and "                             #|||||||||||||||||||||||||||||||||
+                "name contains '_MD' and "                              #|||||||||||||||||||||||||||||||||
+                "not name contains '_reprints' and "                              #|||||||||||||||||||||||||||||||||
+                "trashed = false")                                      #|||||||||||||||||||||||||||||||||
     
     results = drive_service.files().list(
         q=query, 
@@ -77,10 +79,10 @@ def main():
     for file in files:
         spreadsheet_id = file['id']
         spreadsheet_name = file['name']
-        print(f"==========================================")
+        # print(f"=========================================="*2) 
         print(f"Processing Sheet: '{spreadsheet_name}' (ID: {spreadsheet_id})")
-        print(f"=========================================="*2)
-
+        # print(f"=========================================="*2)
+# '''
         try:
             # Fetch the data from the first sheet (e.g., cell A1 to Z2000)
             sheet_metadata = sheets_service.spreadsheets().get(spreadsheetId=spreadsheet_id).execute()
@@ -121,9 +123,9 @@ def main():
             if upc_idx is not None: found_cols.append("UPC")
             if mfg_idx is not None: found_cols.append("MFG")
             print(f"  Found columns: {', '.join(found_cols)}")
-            print(f"  {'-' * 40}")
+            print(f"  {'-' * 80}")
             print(f"  {'Row':<5} | {'SKU':<20} | {'UPC':<20} | {'mfg':<20} | {'foundIn':<20}")
-            print(f"  {'-' * 40}")
+            print(f"  {'-' * 80}")
 
             # 4. Export / Print row data
             for i, row in enumerate(rows[1:], start=2):
@@ -164,6 +166,6 @@ def main():
     cursor.close()
     conn.close()
     print("Database connection closed.")
-
+# '''
 if __name__ == '__main__':
     main()
