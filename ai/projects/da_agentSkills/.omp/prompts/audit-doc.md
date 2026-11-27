@@ -1,11 +1,15 @@
 ---
-description: Run the two-stage doc-analyzer + doc-verifier audit and save a Markdown report
+description: Run the two-stage doc-analyzer + doc-verifier audit on a question + two-paragraph input and save a Markdown report
 ---
-Execute the full `doc-audit` pipeline for the input and question below:
+Execute the full `doc-audit` pipeline for the input below:
 
-**Input / Question**: $ARGUMENTS
+**Input**: $ARGUMENTS
+
+Input Format Rules:
+- If `$ARGUMENTS` is a file path (such as `docs/doc01.txt`), read that file. Otherwise, treat `$ARGUMENTS` as pasted text.
+- The first line/block is the **Target Question**, followed by a blank line, **Paragraph 1**, another blank line, and **Paragraph 2**.
 
 Steps:
-1. Use the `task` tool to run `doc-analyzer` on the provided file or pasted paragraphs using `things-to-look-for.md`.
-2. Use the `task` tool to run `doc-verifier` on the original text, question, `things-to-look-for.md`, and `doc-analyzer`'s full output.
-3. Merge the primary analysis and the independent verification audit into one clean final report, display it in the terminal, and write it to `reports/audit-report.md` (or a filename matching the input file).
+1. Use the `task` tool to run `doc-analyzer` on the input and `things-to-look-for.md`.
+2. Use the `task` tool to run `doc-verifier` on the original input, `things-to-look-for.md`, and `doc-analyzer`'s full output.
+3. Merge the primary analysis and the independent verification audit into one clean final report, display it in the terminal, and save it to `reports/<input-basename>-report.md` (for example, `reports/doc01-report.md` for `docs/doc01.txt`, or `reports/pasted-report.md` if pasted directly).
