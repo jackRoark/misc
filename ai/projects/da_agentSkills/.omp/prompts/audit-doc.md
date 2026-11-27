@@ -13,3 +13,5 @@ Steps:
 1. Use the `task` tool to run `doc-analyzer` on the input and `things-to-look-for.md`.
 2. Use the `task` tool to run `doc-verifier` on the original input, `things-to-look-for.md`, and `doc-analyzer`'s full output.
 3. Merge the primary analysis and the independent verification audit into one clean final report, display it in the terminal, and save it to `reports/<input-basename>-report.md` (for example, `reports/doc01-report.md` for `docs/doc01.txt`, or `reports/pasted-report.md` if pasted directly).
+4. Run a `bash` command to open the exact saved file in a standalone VS Code Markdown Preview window (replacing `REPORT_NAME` with the actual filename, such as `doc01`):
+   `code --new-window --profile "ReportPreview" "D:\_\gitRepos\misc\ai\projects\da_agentSkills\.omp\reports\audit_report_REPORT_NAME.md"`
