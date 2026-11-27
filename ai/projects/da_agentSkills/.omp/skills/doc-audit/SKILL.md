@@ -7,9 +7,12 @@ description: Analyze a two-paragraph document for grammar, spelling, factual acc
 
 Follow every step below in strict order when auditing a two-paragraph document against a target question and rubric.
 
-## Inputs Required
-1. **Source Text**: Two paragraphs (read from the provided file path or taken directly from the prompt).
-2. **Target Question**: The question the paragraphs are attempting to answer.
+## Inputs & Parsing Rules
+1. **Source Input**: Either a local file path (e.g., `docs/doc01.txt`) or raw text pasted directly in the prompt.
+2. **Structure Extraction**: Parse the source text into three blocks separated by blank lines (`\n\n` or `\r\n\r\n`, trimming any whitespace-only separator lines):
+   - **Target Question**: Block 1 (the first non-empty line).
+   - **Paragraph 1**: Block 2 (the first body paragraph after the blank line).
+   - **Paragraph 2**: Block 3 (the second body paragraph after the next blank line).
 3. **Rubric**: Read `things-to-look-for.md` from the workspace root before scoring.
 
 ## Step-by-Step Analysis Rules
@@ -39,6 +42,7 @@ Follow every step below in strict order when auditing a two-paragraph document a
 
 ## Output Format
 Return clean Markdown using these exact headings:
+- `## Target Question`
 - `## 1. Grammar Recommendations`
 - `## 2. Spell Check & Fixes`
 - `## 3. Fact Check`
