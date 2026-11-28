@@ -8,7 +8,7 @@ description: Analyze a two-paragraph document for grammar, spelling, factual acc
 Follow every step below in strict order when auditing a two-paragraph document against a target question and rubric.
 
 ## Inputs & Parsing Rules
-1. **Source Input**: Either a local file path (e.g., `.omp/docs/doc01.txt`) or raw text pasted directly in the prompt.
+1. **Source Input**: Either a local file path (e.g., `.omp/docs/261127_191623.txt`) or raw text pasted directly in the prompt.
 2. **Structure Extraction**: Parse the source text into three blocks separated by blank lines (`\n\n` or `\r\n\r\n`, trimming any whitespace-only separator lines):
    - **Target Question**: Block 1 (the first non-empty line).
    - **Paragraph 1**: Block 2 (the first body paragraph after the blank line).
@@ -38,7 +38,9 @@ Follow every step below in strict order when auditing a two-paragraph document a
 - Summarize the core difference in focus, depth, and approach between **Paragraph 1** and **Paragraph 2**.
 - Decide clearly which paragraph (`Paragraph 1` or `Paragraph 2`) answers the **Target Question** better.
 - Write **2 to 3 sentences** explaining why that paragraph is the better answer.
-- Read `things-to-look-for.md` and explicitly confirm how your 2–3 sentence explanation addresses each required item on that checklist.
+- Read `things-to-look-for.md` and explicitly confirm how your 2–3 sentence explanation addresses each required item in Part A and Part B.
+- Assign the **Part C** rating (`Good`, `Okay`, or `Bad`) to **Paragraph 1** and **Paragraph 2** with a one-sentence justification for each.
+
 
 ## Output Format
 Return clean Markdown using these exact headings:
