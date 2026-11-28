@@ -8,7 +8,7 @@ description: Analyze a two-paragraph document for grammar, spelling, factual acc
 Follow every step below in strict order when auditing a two-paragraph document against a target question and rubric.
 
 ## Inputs & Parsing Rules
-1. **Source Input**: Either a local file path (e.g., `docs/doc01.txt`) or raw text pasted directly in the prompt.
+1. **Source Input**: Either a local file path (e.g., `.omp/docs/doc01.txt`) or raw text pasted directly in the prompt.
 2. **Structure Extraction**: Parse the source text into three blocks separated by blank lines (`\n\n` or `\r\n\r\n`, trimming any whitespace-only separator lines):
    - **Target Question**: Block 1 (the first non-empty line).
    - **Paragraph 1**: Block 2 (the first body paragraph after the blank line).
